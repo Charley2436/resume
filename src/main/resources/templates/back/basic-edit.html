@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>修改基础信息</title>
+    <style>
+        .edit-container { width: 600px; margin: 50px auto; }
+        .form-item { margin: 15px 0; }
+        label { display: inline-block; width: 100px; }
+        input, textarea { width: 400px; padding: 8px; }
+        textarea { height: 100px; resize: none; }
+        button { padding: 8px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .back { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="edit-container">
+    <h2>修改简历基础信息</h2>
+    <!-- 基础信息修改表单 -->
+    <form action="/back/basic/save" method="post">
+        <input type="hidden" name="id" th:value="${basic.id}">
+        <div class="form-item">
+            <label>姓名：</label>
+            <input type="text" name="name" th:value="${basic.name}" required>
+        </div>
+        <div class="form-item">
+            <label>年龄：</label>
+            <input type="number" name="age" th:value="${basic.age}" required>
+        </div>
+        <div class="form-item">
+            <label>工作年限：</label>
+            <input type="number" name="workYears" th:value="${basic.workYears}" required>
+        </div>
+        <div class="form-item">
+            <label>电话：</label>
+            <input type="text" name="phone" th:value="${basic.phone}" required>
+        </div>
+        <div class="form-item">
+            <label>邮箱：</label>
+            <input type="email" name="email" th:value="${basic.email}" required>
+        </div>
+        <div class="form-item">
+            <label>现居城市：</label>
+            <input type="text" name="city" th:value="${basic.city}" required>
+        </div>
+        <div class="form-item">
+            <label>自我评价：</label>
+            <textarea name="selfIntro" required th:text="${basic.selfIntro}"></textarea>
+        </div>
+        <div class="form-item">
+            <label>头像路径：</label>
+            <input type="text" name="avatarUrl" th:value="${basic.avatarUrl}" placeholder="如：/static/img/avatar.jpg">
+        </div>
+        <button type="submit">保存修改</button>
+    </form>
+    <a href="/front/resume" class="back">查看前台简历</a>
+    <a href="/back/job-edit" class="back">修改求职意向</a>
+</div>
+</body>
+</html>

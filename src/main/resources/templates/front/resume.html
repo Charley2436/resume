@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>陈瑶瑞的个人简历</title>
+    <link rel="stylesheet" th:href="@{/static/css/resume.css}">
+</head>
+<body>
+<div class="resume-container">
+    <!-- 头像+基础信息 -->
+    <div class="header">
+        <img th:src="@{${basic.avatarUrl}}" alt="头像" class="avatar">
+        <div class="basic-info">
+            <h1 th:text="${basic.name}">陈瑶瑞</h1>
+            <p>年龄：<span th:text="${basic.age}">20</span>岁 | 工作年限：<span th:text="${basic.workYears}">7</span>年</p>
+            <p>电话：<span th:text="${basic.phone}">150xxxx0397</span> | 邮箱：<span th:text="${basic.email}">1623342083@qq.com</span></p>
+            <p>现居城市：<span th:text="${basic.city}">北京市朝阳区</span></p>
+        </div>
+    </div>
+
+    <!-- 自我评价 -->
+    <div class="module">
+        <h2>自我评价</h2>
+        <p th:text="${basic.selfIntro}">自我评价内容...</p>
+    </div>
+
+    <!-- 求职意向 -->
+    <div class="module">
+        <h2>求职意向</h2>
+        <p>从事职位：<span th:text="${job.jobPosition}">公司董事长</span></p>
+        <p>期望月薪：<span th:text="${job.expectedSalary}">20K-25K</span></p>
+    </div>
+
+    <!-- 教育背景 -->
+    <div class="module">
+        <h2>教育背景</h2>
+        <div class="content">
+            <p>学校：<span th:text="${education.schoolName}">北京某大学</span></p>
+            <p>时间：<span th:text="${education.startTime}">2008.07</span> - <span th:text="${education.endTime}">2011.06</span></p>
+            <p>专业/学历：<span th:text="${education.major}">软件工程</span> / <span th:text="${education.degree}">硕士研究生</span></p>
+        </div>
+    </div>
+
+    <!-- 证书 -->
+    <div class="module">
+        <h2>证书</h2>
+        <p>证书名称：<span th:text="${cert.certName}">高级程序员</span> | 获得时间：<span th:text="${cert.getTime}">2009.8</span></p>
+    </div>
+
+    <!-- 工作经历 -->
+    <div class="module">
+        <h2>工作经历</h2>
+        <div class="work-list" th:each="work : ${workList}">
+            <div class="work-item">
+                <h3 th:text="${work.companyName}">公司名称</h3>
+                <p>职位：<span th:text="${work.position}">高级程序员</span></p>
+                <p>时间：<span th:text="${work.workStart}">2013.06</span> - <span th:text="${work.workEnd}">至今</span></p>
+                <p>薪资：<span th:text="${work.salaryRange}">15k-20k</span></p>
+                <p>工作描述：<span th:text="${work.workDesc}">工作描述内容...</span></p>
+            </div>
+            <hr>
+        </div>
+    </div>
+</div>
+</body>
+</html>

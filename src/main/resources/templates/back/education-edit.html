@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>修改教育背景</title>
+    <style>
+        .edit-container { width: 600px; margin: 50px auto; }
+        .form-item { margin: 15px 0; }
+        label { display: inline-block; width: 100px; }
+        input { width: 400px; padding: 8px; }
+        button { padding: 8px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .back { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="edit-container">
+    <h2><修改教育背景></修改教育背景></h2>
+    <form action="/back/edu/save" method="post">
+        <input type="hidden" name="id" th:value="${edu.id}">
+        <input type="hidden" name="resumeId" th:value="${edu.resumeId}">
+        <div class="form-item">
+            <label>学校名称：</label>
+            <input type="text" name="schoolName" th:value="${edu.schoolName}" required>
+        </div>
+        <div class="form-item">
+            <label>专业名称：</label>
+            <input type="text" name="majorName" th:value="${edu.majorName}" required>
+        </div>
+        <button type="submit">保存修改</button>
+    </form>
+    <a href="/back/job-edit" class="back">返回求职意向修改</a>
+    <a href="/back/cert-edit" class="back">修改证书</a>
+</div>
+</body>
+</html>

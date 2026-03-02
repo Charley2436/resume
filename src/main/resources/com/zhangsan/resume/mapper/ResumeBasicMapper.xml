@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhangsan.resume.mapper.ResumeBasicMapper">
+
+    <resultMap id="BaseResultMap" type="com.zhangsan.resume.entity.ResumeBasic">
+            <id property="id" column="id" />
+            <result property="name" column="name" />
+            <result property="age" column="age" />
+            <result property="workYears" column="work_years" />
+            <result property="phone" column="phone" />
+            <result property="email" column="email" />
+            <result property="city" column="city" />
+            <result property="selfIntro" column="self_intro" />
+            <result property="avatarUrl" column="avatar_url" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,age,work_years,phone,email,
+        city,self_intro,avatar_url,create_time,update_time
+    </sql>
+</mapper>

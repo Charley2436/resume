@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>修改证书</title>
+    <style>
+        .edit-container { width: 600px; margin: 50px auto; }
+        .form-item { margin: 15px 0; }
+        label { display: inline-block; width: 100px; }
+        input { width: 400px; padding: 8px; }
+        button { padding: 8px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .back { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="edit-container">
+    <h2><修改证书></修改证书></h2>
+    <form action="/back/cert/save" method="post">
+        <input type="hidden" name="id" th:value="${cert.id}">
+        <input type="hidden" name="resumeId" th:value="${cert.resumeId}">
+        <div class="form-item">
+            <label>证书名称：</label>
+            <input type="text" name="certName" th:value="${cert.certName}" required>
+        </div>
+        <div class="form-item">
+            <label>获得时间：</label>
+            <input type="text" name="getTime" th:value="${cert.getTime}" required>
+        </div>
+        <button type="submit">保存修改</button>
+    </form>
+    <a href="/back/edu-edit" class="back">返回教育背景修改</a>
+<!--    <a href="/back/work-edit" class="back">修改工作经历</a>-->
+</div>
+</body>
+</html>
