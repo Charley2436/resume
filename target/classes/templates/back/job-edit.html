@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>修改求职意向</title>
+    <style>
+        .edit-container { width: 600px; margin: 50px auto; }
+        .form-item { margin: 15px 0; }
+        label { display: inline-block; width: 100px; }
+        input { width: 400px; padding: 8px; }
+        button { padding: 8px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .back { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="edit-container">
+    <h2>修改求职意向</h2>
+    <form action="/back/job/save" method="post">
+        <input type="hidden" name="id" th:value="${job.id}">
+        <input type="hidden" name="resumeId" th:value="${job.resumeId}">
+        <div class="form-item">
+            <label>从事职位：</label>
+            <input type="text" name="jobPosition" th:value="${job.jobPosition}" required>
+        </div>
+        <div class="form-item">
+            <label>期望月薪：</label>
+            <input type="text" name="expectedSalary" th:value="${job.expectedSalary}" required>
+        </div>
+        <button type="submit">保存修改</button>
+    </form>
+    <a href="/back/basic-edit" class="back">返回基础信息修改</a>
+    <a href="/back/education-edit" class="back">修改教育背景</a>
+</div>
+</body>
+</html>

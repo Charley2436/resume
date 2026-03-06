@@ -1,0 +1,96 @@
+/* 简历整体样式 - 符合阿里规范的简洁风格 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+}
+
+/* 简历容器：居中+固定宽度 */
+.resume-container {
+    width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* 头像+基础信息区域 */
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* 头像样式 */
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-right: 30px;
+    object-fit: cover;
+    border: 2px solid #f0f0f0;
+}
+
+/* 基础信息文字样式 */
+.basic-info h1 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.basic-info p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+/* 模块标题样式（自我评价/求职意向等） */
+.module h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 3px solid #007bff;
+}
+
+/* 模块内容样式 */
+.module {
+    margin-bottom: 30px;
+}
+
+.module .content {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* 工作经历列表样式 */
+.work-list .work-item {
+    margin-bottom: 20px;
+}
+
+.work-item h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.work-item p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+/* 分割线样式 */
+hr {
+    border: none;
+    border-top: 1px solid #f0f0f0;
+    margin: 15px 0;
+}

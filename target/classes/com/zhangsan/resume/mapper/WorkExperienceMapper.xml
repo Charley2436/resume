@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhangsan.resume.mapper.WorkExperienceMapper">
+
+    <resultMap id="BaseResultMap" type="com.zhangsan.resume.entity.WorkExperience">
+            <id property="id" column="id" />
+            <result property="resumeId" column="resume_id" />
+            <result property="companyName" column="company_name" />
+            <result property="position" column="position" />
+            <result property="workStart" column="work_start" />
+            <result property="workEnd" column="work_end" />
+            <result property="salaryRange" column="salary_range" />
+            <result property="workDesc" column="work_desc" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,resume_id,company_name,position,work_start,work_end,
+        salary_range,work_desc,create_time,update_time
+    </sql>
+</mapper>

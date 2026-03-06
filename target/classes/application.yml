@@ -1,0 +1,46 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: resume
+  datasource:
+    url: jdbc:mysql://localhost:3306/resume_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root  # 改成你本地MySQL账号
+    password: 1234  # 改成你本地MySQL密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: utf-8
+    cache: false
+  security:
+    user:
+      name: admin
+      # 👇 这行密文复制完整，不要动！
+      password: $2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKAtO9m
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.zhangsan.resume.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志配置
+logging:
+  # 全局日志级别
+  level:
+    root: DEBUG
+    # Spring MVC 相关日志级别
+    org.springframework.web: DEBUG
+    # Thymeleaf 模板引擎日志级别
+    org.thymeleaf: DEBUG
+    # 项目业务代码日志级别（替换为你的实际包名）
+    com.zhangsan.resume: DEBUG
+  # 控制台日志输出格式
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
