@@ -35,7 +35,7 @@ public class WorkExperience {
     /**
      * 职位名称
      */
-    private String postion;
+    private String position;
 
     /**
      * 入职时间

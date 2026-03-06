@@ -30,7 +30,7 @@ public class JobIntention {
     /**
      * 从事职位
      */
-    private String jobPostion;
+    private String jobPosition;
 
     /**
      * 期望月薪

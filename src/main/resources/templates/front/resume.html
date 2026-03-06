@@ -9,7 +9,7 @@
 <div class="resume-container">
     <!-- 头像+基础信息 -->
     <div class="header">
-        <img th:src="@{${basic.avatarUrl}}" alt="头像" class="avatar">
+        <img th:src="@{${basic.avatarUrl}}" alt="头像" class="avatar" style="width: 150px; height: 200px; object-fit: cover;" />
         <div class="basic-info">
             <h1 th:text="${basic.name}">陈瑶瑞</h1>
             <p>年龄：<span th:text="${basic.age}">20</span>岁 | 工作年限：<span th:text="${basic.workYears}">7</span>年</p>

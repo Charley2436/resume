@@ -14,18 +14,40 @@
 </head>
 <body>
 <div class="edit-container">
-    <h2><修改教育背景></修改教育背景></h2>
+    <!-- 1. 修复标题标签错误：去掉多余的尖括号 -->
+    <h2>修改教育背景</h2>
     <form action="/back/edu/save" method="post">
-        <input type="hidden" name="id" th:value="${edu.id}">
-        <input type="hidden" name="resumeId" th:value="${edu.resumeId}">
+        <input type="hidden" name="id" th:value="${edu?.id ?: ''}">
+        <input type="hidden" name="resumeId" th:value="${edu?.resumeId ?: ''}" />
+
         <div class="form-item">
             <label>学校名称：</label>
-            <input type="text" name="schoolName" th:value="${edu.schoolName}" required>
+            <input type="text" name="schoolName" th:value="${edu?.schoolName ?: ''}" required>
         </div>
+
+        <div class="form-item">
+            <label>入学时间：</label>
+            <!-- 补充数据库中的startTime字段，匹配你的Education实体类 -->
+            <input type="text" name="startTime" th:value="${edu?.startTime ?: ''}" placeholder="格式：2024.06" required>
+        </div>
+
+        <div class="form-item">
+            <label>毕业时间：</label>
+            <!-- 补充数据库中的endTime字段 -->
+            <input type="text" name="endTime" th:value="${edu?.endTime ?: ''}" placeholder="格式：2028.06" required>
+        </div>
+
         <div class="form-item">
             <label>专业名称：</label>
-            <input type="text" name="majorName" th:value="${edu.majorName}" required>
+            <input type="text" name="major" th:value="${edu?.major ?: ''}" required>
         </div>
+
+        <div class="form-item">
+            <label>学历：</label>
+            <!-- 补充数据库中的degree字段 -->
+            <input type="text" name="degree" th:value="${edu?.degree ?: ''}" placeholder="格式：硕士研究生" required>
+        </div>
+
         <button type="submit">保存修改</button>
     </form>
     <a href="/back/job-edit" class="back">返回求职意向修改</a>

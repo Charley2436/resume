@@ -7,13 +7,13 @@
     <resultMap id="BaseResultMap" type="com.zhangsan.resume.entity.JobIntention">
             <id property="id" column="id" />
             <result property="resumeId" column="resume_id" />
-            <result property="jobPostion" column="job_postion" />
+            <result property="jobPosition" column="job_position" />
             <result property="expectedSalary" column="expected_salary" />
             <result property="createTime" column="create_time" />
             <result property="updateTime" column="update_time" />
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,resume_id,job_postion,expected_salary,create_time,update_time
+        id,resume_id,job_position,expected_salary,create_time,update_time
     </sql>
 </mapper>

@@ -29,3 +29,18 @@ mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志配置
+logging:
+  # 全局日志级别
+  level:
+    root: DEBUG
+    # Spring MVC 相关日志级别
+    org.springframework.web: DEBUG
+    # Thymeleaf 模板引擎日志级别
+    org.thymeleaf: DEBUG
+    # 项目业务代码日志级别（替换为你的实际包名）
+    com.zhangsan.resume: DEBUG
+  # 控制台日志输出格式
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"

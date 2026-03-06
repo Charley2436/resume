@@ -105,11 +105,23 @@ public class BackResumeController {
      * @param model 模型
      * @return String 教育背景修改页
      */
-    @GetMapping("/education-edit")
-    public String educationEditPage(Model model) {
+    @GetMapping({"/education-edit","/edu-edit"})
+    public String educationEdit(Model model) {
         ResumeBasic basic = resumeBasicService.getUniqueBasicInfo();
-        Education education = educationService.getByResumeId(basic.getId());
-        model.addAttribute("education", education);
+        // 空值容错：避免basic为空导致空指针
+        if (basic == null) {
+            basic = new ResumeBasic();
+            basic.setId(1L); // 兜底默认ID
+        }
+
+        // 查询教育背景，空值容错
+        Education edu = educationService.getByResumeId(basic.getId());
+        if (edu == null) {
+            edu = new Education();
+            edu.setResumeId(basic.getId());
+        }
+
+        model.addAttribute("edu", edu);
         return "back/education-edit";
     }
 
@@ -129,23 +141,39 @@ public class BackResumeController {
      * @param model 模型
      * @return String 证书修改页
      */
-    @GetMapping("/certificate-edit")
+    /**
+     * 证书编辑页面（匹配你访问的 /back/cert-edit 路径）
+     */
+    @GetMapping("/cert-edit")  // 关键1：路径改为 /back/cert-edit，和模板访问URL一致
     public String certEditPage(Model model) {
+        // 1. 空值容错：如果基础信息为空，创建空对象避免空指针
         ResumeBasic basic = resumeBasicService.getUniqueBasicInfo();
+        if (basic == null) {
+            basic = new ResumeBasic();
+            basic.setId(1L); // 给默认的简历ID，和你的业务场景匹配
+        }
+
+        // 2. 查询证书，空值容错
         Certificate cert = certificateService.getByResumeId(basic.getId());
+        if (cert == null) {
+            cert = new Certificate();
+            cert.setResumeId(basic.getId()); // 绑定简历ID，避免模板中 resumeId 为空
+        }
+
+        // 3. 传入模板
         model.addAttribute("cert", cert);
-        return "back/certificate-edit";
+
+        // 关键2：返回的模板名称改为 "back/cert-edit"（和你的模板文件名一致）
+        return "back/cert-edit";
     }
 
     /**
-     * 保存证书修改
-     * @param cert 证书
-     * @return String 重定向
+     * 保存证书修改/新增（匹配模板里的 /back/cert/save 路径）
      */
-    @PostMapping("/certificate/save")
+    @PostMapping("/cert/save")  // 关键3：路径改为 /back/cert/save，和模板提交地址一致
     public String saveCert(Certificate cert) {
-        certificateService.updateById(cert);
-        return "redirect:/back/certificate-edit";
+        certificateService.saveOrUpdate(cert); // MyBatis-Plus自带，自动判断新增/修改
+        return "redirect:/back/cert-edit";
     }
 
     /**

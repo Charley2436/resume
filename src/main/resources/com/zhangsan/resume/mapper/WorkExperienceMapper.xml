@@ -8,7 +8,7 @@
             <id property="id" column="id" />
             <result property="resumeId" column="resume_id" />
             <result property="companyName" column="company_name" />
-            <result property="postion" column="postion" />
+            <result property="position" column="position" />
             <result property="workStart" column="work_start" />
             <result property="workEnd" column="work_end" />
             <result property="salaryRange" column="salary_range" />
@@ -18,7 +18,7 @@
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,resume_id,company_name,postion,work_start,work_end,
+        id,resume_id,company_name,position,work_start,work_end,
         salary_range,work_desc,create_time,update_time
     </sql>
 </mapper>
